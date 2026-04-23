@@ -57,6 +57,8 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T023 [P] Add domain-level repository interfaces per contracts in lib/src/features/expenses/domain/shares_repository.dart
 - [ ] T024 [P] Add domain-level repository interfaces per contracts in lib/src/features/payments/domain/pay_requests_repository.dart
 - [ ] T025 [P] Add optional tipping repository interface in lib/src/features/payments/domain/payments_repository.dart
+- [ ] T096 Add Firestore authorization policy baseline (admin/member visibility + write rules) in firestore.rules
+- [ ] T097 [P] Add required Firestore indexes for group/member/expense queries in firestore.indexes.json
 
 **Checkpoint**: Foundation ready — UI/features can be built without leaking vendor SDK types into domain.
 
@@ -72,8 +74,11 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T027 [US1] Implement auth use-cases (sign-in/out, watch auth state) in lib/src/features/auth/domain/auth_use_cases.dart
 - [ ] T028 [P] [US1] Create FirebaseAuth API adapter (SDK boundary) in lib/src/features/auth/data/firebase_auth_api.dart
 - [ ] T029 [US1] Implement AuthRepository (data layer) using FirebaseAuth API in lib/src/features/auth/data/firebase_auth_repository.dart
+- [ ] T098 [US1] Implement phone verification sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
+- [ ] T099 [US1] Implement Google sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
 - [ ] T030 [P] [US1] Create authentication screens (sign-in + sign-up entry) in lib/src/features/auth/presentation/auth_screen.dart
 - [ ] T031 [US1] Add auth state controller (presentation layer) in lib/src/features/auth/presentation/auth_controller.dart
+- [ ] T100 [US1] Add auth UI actions for email/password, phone, and Google methods in lib/src/features/auth/presentation/auth_screen.dart
 - [ ] T032 [US1] Wire auth routes to router in lib/src/app/routing/app_router.dart
 - [ ] T033 [P] [US1] Create groups list screen UI with empty/loading/error states in lib/src/features/groups/presentation/groups_list_screen.dart
 - [ ] T034 [US1] Create GroupsRepository stub (domain-safe fake impl until US2 data exists) in lib/src/features/groups/data/groups_repository_stub.dart
@@ -149,6 +154,7 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T071 [US4] Implement member view controller (subscribe to member-scoped streams) in lib/src/features/expenses/presentation/member_shares_controller.dart
 - [ ] T072 [US4] Hide/disable admin-only sections for non-admin viewers in lib/src/features/groups/presentation/group_details_screen.dart
 - [ ] T073 [US4] Enforce admin-only data access by repository guardrails (fail fast) in lib/src/features/expenses/data/firestore_shares_repository.dart
+- [ ] T101 [US4] Validate Firestore rules against member/admin visibility scenarios in specs/001-group-expense-splitting/quickstart.md
 
 **Checkpoint**: US4 ensures privacy and a clear member experience.
 
@@ -191,6 +197,7 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T093 Run static analysis and keep it clean (fix findings) in analysis_options.yaml
 - [ ] T094 Run automated tests and keep them passing (document any changes) in test/widget_test.dart
 - [ ] T095 Update quickstart with any new setup steps (Firebase/Stripe keys) in specs/001-group-expense-splitting/quickstart.md
+- [ ] T102 Add release-readiness checklist for auth providers and security rules in specs/001-group-expense-splitting/quickstart.md
 
 ---
 
