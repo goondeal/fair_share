@@ -212,19 +212,19 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Purpose**: Accessibility, responsiveness, error handling consistency, and operational readiness.
 
-- [ ] T084 [P] Add consistent loading/error empty-state widgets in lib/src/app/widgets/async_state_widgets.dart
-- [ ] T085 Add centralized user-facing error messages mapping in lib/src/core/errors/error_messages.dart
-- [ ] T086 Add responsive layout helpers for phone/tablet/web in lib/src/app/layout/responsive.dart
-- [ ] T087 Ensure all money displays use a single formatter in lib/src/core/money/money_format.dart
-- [ ] T088 Add theme toggle persistence (light/dark) in lib/src/features/auth/presentation/theme_settings_controller.dart
-- [ ] T089 Add minimal Stripe tips flow contract placeholder UI in lib/src/features/payments/presentation/tip_screen.dart
-- [ ] T090 Add basic Stripe integration boundary (SDK wrapper) in lib/src/features/payments/data/stripe_payments_api.dart
-- [ ] T091 Implement PaymentsRepository (tips only) in lib/src/features/payments/data/stripe_payments_repository.dart
-- [ ] T092 Add a manual smoke-checklist section (auth → groups → group details) in specs/001-group-expense-splitting/quickstart.md
-- [ ] T093 Run static analysis and keep it clean (fix findings) in analysis_options.yaml
-- [ ] T094 Run automated tests and keep them passing (document any changes) in test/widget_test.dart
-- [ ] T095 Update quickstart with any new setup steps (Firebase/Stripe keys) in specs/001-group-expense-splitting/quickstart.md
-- [ ] T102 Add release-readiness checklist for auth providers and security rules in specs/001-group-expense-splitting/quickstart.md
+- [X] T084 [P] Add consistent loading/error empty-state widgets in lib/src/app/widgets/async_state_widgets.dart
+- [X] T085 Add centralized user-facing error messages mapping in lib/src/core/errors/error_messages.dart
+- [X] T086 Add responsive layout helpers for phone/tablet/web in lib/src/app/layout/responsive.dart
+- [X] T087 Ensure all money displays use a single formatter in lib/src/core/money/money_format.dart
+- [X] T088 Add theme toggle persistence (light/dark) in lib/src/features/auth/presentation/theme_settings_controller.dart
+- [X] T089 Add minimal Stripe tips flow contract placeholder UI in lib/src/features/payments/presentation/tip_screen.dart
+- [X] T090 Add basic Stripe integration boundary (SDK wrapper) in lib/src/features/payments/data/stripe_payments_api.dart
+- [X] T091 Implement PaymentsRepository (tips only) in lib/src/features/payments/data/stripe_payments_repository.dart
+- [X] T092 Add a manual smoke-checklist section (auth → groups → group details) in specs/001-group-expense-splitting/quickstart.md
+- [X] T093 Run static analysis and keep it clean (fix findings) in analysis_options.yaml
+- [X] T094 Run automated tests and keep them passing (document any changes) in test/widget_test.dart
+- [X] T095 Update quickstart with any new setup steps (Firebase/Stripe keys) in specs/001-group-expense-splitting/quickstart.md
+- [X] T102 Add release-readiness checklist for auth providers and security rules in specs/001-group-expense-splitting/quickstart.md
 
 ---
 

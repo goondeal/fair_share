@@ -4,6 +4,7 @@ import 'package:fair_share/src/app/routing/app_router.dart';
 import 'package:fair_share/src/app/theme/app_theme.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_screen.dart';
+import 'package:fair_share/src/features/auth/presentation/theme_settings_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/groups_list_screen.dart';
 
 class FairShareApp extends ConsumerWidget {
@@ -12,11 +13,13 @@ class FairShareApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authSessionProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
       title: 'Fair Share',
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      themeMode: themeMode,
       onGenerateRoute: AppRouter.onGenerateRoute,
       home: authState.when(
         loading: () => const _SplashScreen(),

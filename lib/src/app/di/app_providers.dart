@@ -26,6 +26,8 @@ import 'package:fair_share/src/features/payments/domain/pay_requests_repository.
 import 'package:fair_share/src/features/payments/domain/payments_repository.dart';
 import 'package:fair_share/src/features/payments/data/firestore_pay_requests_api.dart';
 import 'package:fair_share/src/features/payments/data/firestore_pay_requests_repository.dart';
+import 'package:fair_share/src/features/payments/data/stripe_payments_api.dart';
+import 'package:fair_share/src/features/payments/data/stripe_payments_repository.dart';
 
 final appConfigProvider = Provider<AppConfig>((ref) {
   return AppConfig.dev();
@@ -139,5 +141,7 @@ final applyPaymentEventUseCaseProvider =
 
 
 final paymentsRepositoryProvider = Provider<PaymentsRepository>((ref) {
-  throw UnimplementedError('PaymentsRepository not wired yet');
+  return StripePaymentsRepository(
+    api: ref.watch(stripePaymentsApiProvider),
+  );
 });
