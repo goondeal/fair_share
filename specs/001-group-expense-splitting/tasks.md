@@ -193,16 +193,16 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Independent Test**: Submit a pay request as member; approve as admin; verify member totals reflect the approved payment.
 
-- [ ] T074 [P] [US5] Add PayRequest domain model and status enum in lib/src/features/payments/domain/pay_request_models.dart
-- [ ] T075 [US5] Add pay request use-cases (create, approve, reject) in lib/src/features/payments/domain/pay_request_use_cases.dart
-- [ ] T076 [P] [US5] Create Firestore PayRequests API adapter (SDK boundary) in lib/src/features/payments/data/firestore_pay_requests_api.dart
-- [ ] T077 [US5] Implement PayRequestsRepository using Firestore API in lib/src/features/payments/data/firestore_pay_requests_repository.dart
-- [ ] T078 [US5] Implement “apply approved pay request to totals” use-case in lib/src/features/expenses/domain/apply_payment_event_use_case.dart
-- [ ] T079 [US5] Implement member pay request creation UI in lib/src/features/payments/presentation/create_pay_request_sheet.dart
-- [ ] T080 [US5] Implement admin pending requests UI in lib/src/features/payments/presentation/pending_pay_requests_section.dart
-- [ ] T081 [US5] Implement pay requests controller (member + admin views) in lib/src/features/payments/presentation/pay_requests_controller.dart
-- [ ] T082 [US5] Wire pay requests UI into group details screen in lib/src/features/groups/presentation/group_details_screen.dart
-- [ ] T083 [US5] Ensure totals update occurs only after approval (no pending impact) in lib/src/features/expenses/domain/apply_payment_event_use_case.dart
+- [X] T074 [P] [US5] Add PayRequest domain model and status enum in lib/src/features/payments/domain/pay_request_models.dart
+- [X] T075 [US5] Add pay request use-cases (create, approve, reject) in lib/src/features/payments/domain/pay_request_use_cases.dart
+- [X] T076 [P] [US5] Create Firestore PayRequests API adapter (SDK boundary) in lib/src/features/payments/data/firestore_pay_requests_api.dart
+- [X] T077 [US5] Implement PayRequestsRepository using Firestore API in lib/src/features/payments/data/firestore_pay_requests_repository.dart
+- [X] T078 [US5] Implement “apply approved pay request to totals” use-case in lib/src/features/expenses/domain/apply_payment_event_use_case.dart
+- [X] T079 [US5] Implement member pay request creation UI in lib/src/features/payments/presentation/create_pay_request_sheet.dart
+- [X] T080 [US5] Implement admin pending requests UI in lib/src/features/payments/presentation/pending_pay_requests_section.dart
+- [X] T081 [US5] Implement pay requests controller (member + admin views) in lib/src/features/payments/presentation/pay_requests_controller.dart
+- [X] T082 [US5] Wire pay requests UI into group details screen in lib/src/features/groups/presentation/group_details_screen.dart
+- [X] T083 [US5] Ensure totals update occurs only after approval (no pending impact) in lib/src/features/expenses/domain/apply_payment_event_use_case.dart
 
 **Checkpoint**: US5 delivers approval workflow and balances correctness.
 

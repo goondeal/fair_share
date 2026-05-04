@@ -1,28 +1,25 @@
+import 'package:fair_share/src/features/payments/domain/pay_request_models.dart';
+
+export 'package:fair_share/src/features/payments/domain/pay_request_models.dart';
+
 abstract class PayRequestsRepository {
-  Future<void> createPayRequest(
-    String groupId,
-    String memberId,
-    int amountMinor,
+  Future<void> createPayRequest({
+    required String groupId,
+    required String memberId,
+    required int amountMinor,
     String? note,
-  );
-  Stream<List<PayRequest>> watchMyPayRequests(String groupId, String memberId);
-  Stream<List<PayRequest>> watchPendingPayRequests(String groupId);
-  Future<void> approvePayRequest(String groupId, String requestId);
-  Future<void> rejectPayRequest(String groupId, String requestId, String? reason);
-}
-
-class PayRequest {
-  final String id;
-  final String memberId;
-  final int amountMinor;
-  final String status;
-  final String? note;
-
-  const PayRequest({
-    required this.id,
-    required this.memberId,
-    required this.amountMinor,
-    required this.status,
-    this.note,
+  });
+  Stream<List<PayRequestModel>> watchMyPayRequests(
+      String groupId, String memberId);
+  Stream<List<PayRequestModel>> watchPendingPayRequests(String groupId);
+  Future<void> approvePayRequest({
+    required String groupId,
+    required String requestId,
+    required String reviewerMemberId,
+  });
+  Future<void> rejectPayRequest({
+    required String groupId,
+    required String requestId,
+    required String reviewerMemberId,
   });
 }

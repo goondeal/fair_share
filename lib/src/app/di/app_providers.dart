@@ -16,6 +16,7 @@ import 'package:fair_share/src/features/groups/data/groups_repository_stub.dart'
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/expenses/domain/expenses_repository.dart';
 import 'package:fair_share/src/features/expenses/domain/shares_repository.dart';
+import 'package:fair_share/src/features/expenses/domain/apply_payment_event_use_case.dart';
 import 'package:fair_share/src/features/expenses/data/firestore_expenses_api.dart';
 import 'package:fair_share/src/features/expenses/data/firestore_shares_api.dart';
 import 'package:fair_share/src/features/expenses/data/firestore_expenses_repository.dart';
@@ -23,6 +24,8 @@ import 'package:fair_share/src/features/expenses/data/firestore_shares_repositor
 import 'package:fair_share/src/features/expenses/domain/persist_derived_outputs_use_case.dart';
 import 'package:fair_share/src/features/payments/domain/pay_requests_repository.dart';
 import 'package:fair_share/src/features/payments/domain/payments_repository.dart';
+import 'package:fair_share/src/features/payments/data/firestore_pay_requests_api.dart';
+import 'package:fair_share/src/features/payments/data/firestore_pay_requests_repository.dart';
 
 final appConfigProvider = Provider<AppConfig>((ref) {
   return AppConfig.dev();
@@ -110,10 +113,30 @@ final persistDerivedOutputsUseCaseProvider =
   );
 });
 
+final firestorePayRequestsApiProvider =
+    Provider<FirestorePayRequestsApi>((ref) {
+  return FirestorePayRequestsApi(ref.watch(firestoreProvider));
+});
+
+final firestorePayRequestsRepositoryProvider =
+    Provider<FirestorePayRequestsRepository>((ref) {
+  return FirestorePayRequestsRepository(
+    api: ref.watch(firestorePayRequestsApiProvider),
+  );
+});
 
 final payRequestsRepositoryProvider = Provider<PayRequestsRepository>((ref) {
-  throw UnimplementedError('PayRequestsRepository not wired yet');
+  return ref.watch(firestorePayRequestsRepositoryProvider);
 });
+
+final applyPaymentEventUseCaseProvider =
+    Provider<ApplyPaymentEventUseCase>((ref) {
+  return ApplyPaymentEventUseCase(
+    payRequestsRepo: ref.watch(firestorePayRequestsRepositoryProvider),
+    sharesApi: ref.watch(firestoreSharesApiProvider),
+  );
+});
+
 
 final paymentsRepositoryProvider = Provider<PaymentsRepository>((ref) {
   throw UnimplementedError('PaymentsRepository not wired yet');

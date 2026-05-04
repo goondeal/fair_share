@@ -9,6 +9,8 @@ import 'package:fair_share/src/features/expenses/presentation/member_totals_sect
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/group_members_section.dart';
+import 'package:fair_share/src/features/payments/presentation/create_pay_request_sheet.dart';
+import 'package:fair_share/src/features/payments/presentation/pending_pay_requests_section.dart';
 
 /// Shell screen for a single group. Hosts members section and will host
 /// expenses section in User Story 3.
@@ -99,10 +101,24 @@ class _GroupDetailsBody extends ConsumerWidget {
         if (isAdmin) ...[  // US3: admin breakdown
           AdminBreakdownSection(groupId: groupId),
           const Divider(),
+          // US5: pending pay requests for admin review (T082)
+          PendingPayRequestsSection(groupId: groupId),
+          const Divider(),
         ] else ...[ // US4: member-scoped views (T072)
           MemberTotalsSection(groupId: groupId),
           const Divider(),
           MemberSharesSection(groupId: groupId),
+          const Divider(),
+          // US5: member pay request button (T082)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.payment),
+              label: const Text('Request Payment'),
+              onPressed: () =>
+                  CreatePayRequestSheet.show(context, groupId),
+            ),
+          ),
           const Divider(),
         ],
       ],
