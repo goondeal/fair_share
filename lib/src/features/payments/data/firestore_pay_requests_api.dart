@@ -59,6 +59,25 @@ class FirestorePayRequestsApi {
     return _docToModel(doc);
   }
 
+  /// Streams approved pay requests for a single member (member-scoped).
+  Stream<List<PayRequestModel>> watchApprovedPayments(
+      String groupId, String memberId) {
+    return _requests(groupId)
+        .where('requestedByMemberId', isEqualTo: memberId)
+        .where('status', isEqualTo: 'approved')
+        .orderBy('createdAtUtc', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs.map(_docToModel).toList());
+  }
+
+  /// Streams all approved pay requests in the group (admin-scoped).
+  Stream<List<PayRequestModel>> watchAllApprovedPayments(String groupId) {
+    return _requests(groupId)
+        .where('status', isEqualTo: 'approved')
+        .snapshots()
+        .map((snap) => snap.docs.map(_docToModel).toList());
+  }
+
   Future<void> updateStatus({
     required String groupId,
     required String requestId,

@@ -1,18 +1,18 @@
 {
   "indexes": [
     {
-      "collectionGroup": "members",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "groupId", "order": "ASCENDING" },
-        { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
-      ]
-    },
-    {
       "collectionGroup": "items",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "groupId", "order": "ASCENDING" },
+        { "fieldPath": "isDeleted", "order": "ASCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "payRequests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "requestedByMemberId", "order": "ASCENDING" },
         { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]
     },
@@ -20,7 +20,15 @@
       "collectionGroup": "payRequests",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "groupId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "payRequests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "requestedByMemberId", "order": "ASCENDING" },
         { "fieldPath": "status", "order": "ASCENDING" },
         { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]

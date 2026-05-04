@@ -6,51 +6,52 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    /// Safe for both single-doc and collection-query contexts.
+    function isGroupMember(groupId) {
+      return isSignedIn() &&
+        request.auth.uid in
+          get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
+    }
+
     function memberDoc(groupId) {
       return get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
     }
 
-    function isMember(groupId) {
-      return isSignedIn() && memberDoc(groupId).exists();
-    }
-
     function isAdmin(groupId) {
-      return isMember(groupId) &&
-        (memberDoc(groupId).data.role == 'admin' || memberDoc(groupId).data.role == 'superAdmin');
+      return isGroupMember(groupId) &&
+        (memberDoc(groupId).data.role == 'admin' ||
+         memberDoc(groupId).data.role == 'superAdmin');
     }
 
     match /groups/{groupId} {
-      allow read: if isMember(groupId);
-      allow write: if isAdmin(groupId);
+      // Collection queries: use resource.data (no cross-doc lookup allowed).
+      // Single-doc reads fall through to the same check via resource.data.
+      allow read: if isSignedIn() &&
+        request.auth.uid in resource.data.memberIds;
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin(groupId);
 
       match /members/{memberId} {
-        allow read: if isMember(groupId);
-        allow write: if isAdmin(groupId);
+        allow read: if isGroupMember(groupId);
+        allow create: if isSignedIn() &&
+          (memberId == request.auth.uid || isAdmin(groupId));
+        allow update, delete: if isAdmin(groupId);
       }
 
       match /items/{itemId} {
-        allow read: if isMember(groupId);
+        allow read: if isGroupMember(groupId);
         allow write: if isAdmin(groupId);
       }
 
-      match /derived/{docId} {
-        allow read: if isMember(groupId);
-        allow write: if isAdmin(groupId);
-      }
-
-      match /members/{memberId}/shares/{shareId} {
-        allow read: if request.auth.uid == memberId;
-        allow write: if isAdmin(groupId);
-      }
-
-      match /members/{memberId}/totals/{totalId} {
-        allow read: if request.auth.uid == memberId;
+      // Flat memberShares collection (path: groups/{groupId}/memberShares/{shareId})
+      match /memberShares/{shareId} {
+        allow read: if isGroupMember(groupId);
         allow write: if isAdmin(groupId);
       }
 
       match /payRequests/{requestId} {
-        allow read: if isMember(groupId);
-        allow write: if isMember(groupId);
+        allow read: if isGroupMember(groupId);
+        allow write: if isGroupMember(groupId);
       }
     }
   }

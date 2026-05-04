@@ -135,7 +135,6 @@ final applyPaymentEventUseCaseProvider =
     Provider<ApplyPaymentEventUseCase>((ref) {
   return ApplyPaymentEventUseCase(
     payRequestsRepo: ref.watch(firestorePayRequestsRepositoryProvider),
-    sharesApi: ref.watch(firestoreSharesApiProvider),
   );
 });
 

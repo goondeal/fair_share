@@ -22,4 +22,11 @@ abstract class PayRequestsRepository {
     required String requestId,
     required String reviewerMemberId,
   });
+
+  /// Streams approved pay requests for a single member (used to derive totals).
+  Stream<List<PayRequestModel>> watchApprovedPayments(
+      String groupId, String memberId);
+
+  /// Streams all approved pay requests in the group (admin aggregate view).
+  Stream<List<PayRequestModel>> watchAllApprovedPayments(String groupId);
 }

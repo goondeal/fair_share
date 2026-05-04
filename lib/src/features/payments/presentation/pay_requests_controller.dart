@@ -4,16 +4,11 @@ import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 import 'package:fair_share/src/features/payments/domain/pay_request_models.dart';
 import 'package:fair_share/src/features/payments/domain/pay_request_use_cases.dart';
-import 'package:fair_share/src/features/expenses/domain/apply_payment_event_use_case.dart';
 
 // ── Providers ─────────────────────────────────────────────────────────────────
 
 final payRequestUseCasesProvider = Provider<PayRequestUseCases>((ref) {
   return PayRequestUseCases(ref.watch(payRequestsRepositoryProvider));
-});
-
-final applyPaymentUseCaseProvider = Provider<ApplyPaymentEventUseCase>((ref) {
-  return ref.watch(applyPaymentEventUseCaseProvider);
 });
 
 /// Streams the current member's pay requests for [groupId].
@@ -44,7 +39,6 @@ final payRequestsControllerProvider =
     StateNotifierProvider<PayRequestsController, AsyncValue<void>>(
   (ref) => PayRequestsController(
     useCases: ref.watch(payRequestUseCasesProvider),
-    applyUseCase: ref.watch(applyPaymentUseCaseProvider),
     ref: ref,
   ),
 );
@@ -53,15 +47,12 @@ final payRequestsControllerProvider =
 
 class PayRequestsController extends StateNotifier<AsyncValue<void>> {
   final PayRequestUseCases _useCases;
-  final ApplyPaymentEventUseCase _applyUseCase;
   final Ref _ref;
 
   PayRequestsController({
     required PayRequestUseCases useCases,
-    required ApplyPaymentEventUseCase applyUseCase,
     required Ref ref,
   })  : _useCases = useCases,
-        _applyUseCase = applyUseCase,
         _ref = ref,
         super(const AsyncData(null));
 
@@ -107,11 +98,7 @@ class PayRequestsController extends StateNotifier<AsyncValue<void>> {
         requestId: requestId,
         reviewerMemberId: reviewerMemberId,
       );
-      // Apply payment to totals only after approval (T083).
-      await _applyUseCase.execute(
-        groupId: groupId,
-        requestId: requestId,
-      );
+      // Totals are derived client-side; no Firestore write needed here.
     });
   }
 

@@ -38,7 +38,9 @@ class MemberTotalsSection extends ConsumerWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-          data: (totals) => Padding(
+          data: (totals) => totals == null
+              ? const SizedBox.shrink()
+              : Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Card(
               child: Padding(

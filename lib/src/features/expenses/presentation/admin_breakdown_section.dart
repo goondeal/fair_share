@@ -5,6 +5,7 @@ import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/expenses/domain/share_models.dart';
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
+import 'package:fair_share/src/features/payments/domain/pay_request_models.dart';
 
 /// Admin-only section showing per-member owed / paid / left totals for a group.
 class AdminBreakdownSection extends ConsumerWidget {
@@ -60,9 +61,9 @@ class AdminBreakdownSection extends ConsumerWidget {
   }
 }
 
-final _adminBreakdownProvider =
-    StreamProvider.family<AdminBreakdown, String>((ref, groupId) {
-  // Derive viewer role to satisfy the repository guardrail (T073).
+// Streams all shares in the group for the admin aggregate view.
+final _allMemberSharesProvider =
+    StreamProvider.family<List<MemberShare>, String>((ref, groupId) {
   final session = ref.watch(authSessionProvider).valueOrNull;
   final group = ref.watch(groupDetailsProvider).valueOrNull;
   GroupRole callerRole = GroupRole.member;
@@ -74,7 +75,67 @@ final _adminBreakdownProvider =
   }
   return ref
       .watch(sharesRepositoryProvider)
-      .watchAdminBreakdown(groupId, callerRole: callerRole);
+      .watchAllShares(groupId, callerRole: callerRole);
+});
+
+// Streams all approved payments in the group for the admin aggregate view.
+final _allApprovedPaymentsProvider =
+    StreamProvider.family<List<PayRequestModel>, String>((ref, groupId) {
+  return ref
+      .watch(payRequestsRepositoryProvider)
+      .watchAllApprovedPayments(groupId);
+});
+
+/// Derives the admin breakdown client-side from shares + approved payments.
+/// MemberTotals are NOT stored in Firestore.
+final _adminBreakdownProvider =
+    Provider.family<AsyncValue<AdminBreakdown>, String>((ref, groupId) {
+  final allSharesAsync = ref.watch(_allMemberSharesProvider(groupId));
+  final allPaymentsAsync = ref.watch(_allApprovedPaymentsProvider(groupId));
+
+  return allSharesAsync.when(
+    loading: () => const AsyncLoading(),
+    error: AsyncError.new,
+    data: (allShares) => allPaymentsAsync.when(
+      loading: () => const AsyncLoading(),
+      error: AsyncError.new,
+      data: (allPayments) {
+        // Aggregate owed per member from shares.
+        final owedByMember = <String, int>{};
+        for (final share in allShares) {
+          owedByMember[share.memberId] =
+              (owedByMember[share.memberId] ?? 0) + share.amountMinor;
+        }
+        // Aggregate paid per member from approved payments.
+        final paidByMember = <String, int>{};
+        for (final payment in allPayments) {
+          paidByMember[payment.requestedByMemberId] =
+              (paidByMember[payment.requestedByMemberId] ?? 0) +
+                  payment.amountMinor;
+        }
+        // Build per-member totals.
+        final allMemberIds = {
+          ...owedByMember.keys,
+          ...paidByMember.keys,
+        };
+        final totalsByMemberId = <String, MemberTotals>{};
+        for (final memberId in allMemberIds) {
+          final owed = owedByMember[memberId] ?? 0;
+          final paid = paidByMember[memberId] ?? 0;
+          totalsByMemberId[memberId] = MemberTotals(
+            groupId: groupId,
+            memberId: memberId,
+            totalOwedMinor: owed,
+            totalPaidMinor: paid,
+            amountLeftMinor: owed - paid,
+          );
+        }
+        return AsyncData(
+          AdminBreakdown(totalsByMemberId: totalsByMemberId),
+        );
+      },
+    ),
+  );
 });
 
 class _TotalsRow extends StatelessWidget {

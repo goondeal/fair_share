@@ -3,6 +3,7 @@ import 'package:fair_share/src/app/di/app_providers.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/expenses/domain/share_models.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
+import 'package:fair_share/src/features/payments/domain/pay_request_models.dart';
 
 // ── Providers ─────────────────────────────────────────────────────────────────
 
@@ -28,10 +29,48 @@ final mySharesProvider =
   return ref.watch(sharesRepositoryProvider).watchMyShares(groupId, memberId);
 });
 
-/// Streams the current member's aggregated totals (owed / paid / left) for [groupId].
-final myTotalsProvider =
-    StreamProvider.family<MemberTotals, String>((ref, groupId) {
+/// Streams the current member's approved pay requests for [groupId].
+/// Used to derive [myTotalsProvider] client-side.
+final myApprovedPaymentsProvider =
+    StreamProvider.family<List<PayRequestModel>, String>((ref, groupId) {
   final memberId = ref.watch(_viewerMemberIdProvider(groupId));
   if (memberId.isEmpty) return const Stream.empty();
-  return ref.watch(sharesRepositoryProvider).watchMyTotals(groupId, memberId);
+  return ref
+      .watch(payRequestsRepositoryProvider)
+      .watchApprovedPayments(groupId, memberId);
+});
+
+/// Derives the current member's aggregated totals (owed / paid / left)
+/// client-side from [mySharesProvider] + [myApprovedPaymentsProvider].
+/// MemberTotals are NOT stored in Firestore.
+final myTotalsProvider =
+    Provider.family<AsyncValue<MemberTotals?>, String>((ref, groupId) {
+  final memberId = ref.watch(_viewerMemberIdProvider(groupId));
+  if (memberId.isEmpty) return const AsyncData(null);
+
+  final sharesAsync = ref.watch(mySharesProvider(groupId));
+  final paymentsAsync = ref.watch(myApprovedPaymentsProvider(groupId));
+
+  return sharesAsync.when(
+    loading: () => const AsyncLoading(),
+    error: AsyncError.new,
+    data: (shares) => paymentsAsync.when(
+      loading: () => const AsyncLoading(),
+      error: AsyncError.new,
+      data: (payments) {
+        final owed = shares.fold<int>(0, (s, item) => s + item.amountMinor);
+        final paid =
+            payments.fold<int>(0, (s, p) => s + p.amountMinor);
+        return AsyncData(
+          MemberTotals(
+            groupId: groupId,
+            memberId: memberId,
+            totalOwedMinor: owed,
+            totalPaidMinor: paid,
+            amountLeftMinor: owed - paid,
+          ),
+        );
+      },
+    ),
+  );
 });

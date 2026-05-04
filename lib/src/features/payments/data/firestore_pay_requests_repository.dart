@@ -68,4 +68,13 @@ class FirestorePayRequestsRepository implements PayRequestsRepository {
   /// Fetch a single pay request by id (used by [ApplyPaymentEventUseCase]).
   Future<PayRequestModel?> fetchById(String groupId, String requestId) =>
       _api.fetchById(groupId, requestId);
+
+  @override
+  Stream<List<PayRequestModel>> watchApprovedPayments(
+          String groupId, String memberId) =>
+      _api.watchApprovedPayments(groupId, memberId);
+
+  @override
+  Stream<List<PayRequestModel>> watchAllApprovedPayments(String groupId) =>
+      _api.watchAllApprovedPayments(groupId);
 }
