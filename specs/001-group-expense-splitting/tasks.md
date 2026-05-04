@@ -33,6 +33,16 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T008 Add dependencies needed for Firebase + Stripe + state management in pubspec.yaml
 - [ ] T009 Configure lint rules (if needed) and keep analysis green in analysis_options.yaml
 - [ ] T010 Document local run steps for this phase in specs/001-group-expense-splitting/quickstart.md
+ - [X] T001 Create feature-first folders per plan under lib/src/ (lib/src/app/, lib/src/core/, lib/src/features/) in lib/
+ - [X] T002 Update app entry to use a single app widget in lib/main.dart
+ - [X] T003 [P] Add core app theme scaffolding (light/dark) in lib/src/app/theme/app_theme.dart
+ - [X] T004 [P] Add router/navigation scaffold in lib/src/app/routing/app_router.dart
+ - [X] T005 [P] Add app-level widget shell (MaterialApp, themes, routing hook) in lib/src/app/fair_share_app.dart
+ - [X] T006 Add configuration container for runtime keys/flags in lib/src/core/config/app_config.dart
+ - [X] T007 [P] Add a minimal logging wrapper in lib/src/core/logging/logger.dart
+ - [X] T008 Add dependencies needed for Firebase + Stripe + state management in pubspec.yaml
+ - [X] T009 Configure lint rules (if needed) and keep analysis green in analysis_options.yaml
+ - [X] T010 Document local run steps for this phase in specs/001-group-expense-splitting/quickstart.md
 
 ---
 
@@ -59,6 +69,23 @@ description: "Task list for Group Expense Splitting MVP"
 - [ ] T025 [P] Add optional tipping repository interface in lib/src/features/payments/domain/payments_repository.dart
 - [ ] T096 Add Firestore authorization policy baseline (admin/member visibility + write rules) in firestore.rules
 - [ ] T097 [P] Add required Firestore indexes for group/member/expense queries in firestore.indexes.json
+ - [X] T011 Define a shared Result/Failure model (no vendor types) in lib/src/core/errors/result.dart
+ - [X] T012 [P] Define domain-safe exception mapping helpers in lib/src/core/errors/error_mapper.dart
+ - [X] T013 [P] Implement Money value type (minor units) in lib/src/core/money/money.dart
+ - [X] T014 Implement deterministic weighted split algorithm (reconciliation + stable tie-break) in lib/src/core/money/weighted_split.dart
+ - [X] T015 Align weight invariants and validation rules (spec vs data-model) by updating specs/001-group-expense-splitting/data-model.md
+ - [X] T016 Add shared ID/time helpers (UTC timestamps) in lib/src/core/types/identifiers.dart
+ - [X] T017 Establish dependency injection wiring for repositories (single composition root) in lib/src/app/di/app_providers.dart
+ - [X] T018 Add Firebase initialization boundary and boot sequence in lib/main.dart
+ - [X] T019 Add Firebase bootstrap wrapper (e.g., ensure initialized before UI) in lib/src/app/bootstrap/app_bootstrap.dart
+ - [X] T020 Add domain-level repository interfaces per contracts in lib/src/features/auth/domain/auth_repository.dart
+ - [X] T021 [P] Add domain-level repository interfaces per contracts in lib/src/features/groups/domain/groups_repository.dart
+ - [X] T022 [P] Add domain-level repository interfaces per contracts in lib/src/features/expenses/domain/expenses_repository.dart
+ - [X] T023 [P] Add domain-level repository interfaces per contracts in lib/src/features/expenses/domain/shares_repository.dart
+ - [X] T024 [P] Add domain-level repository interfaces per contracts in lib/src/features/payments/domain/pay_requests_repository.dart
+ - [X] T025 [P] Add optional tipping repository interface in lib/src/features/payments/domain/payments_repository.dart
+ - [X] T096 Add Firestore authorization policy baseline (admin/member visibility + write rules) in firestore.rules
+ - [X] T097 [P] Add required Firestore indexes for group/member/expense queries in firestore.indexes.json
 
 **Checkpoint**: Foundation ready — UI/features can be built without leaking vendor SDK types into domain.
 
@@ -70,22 +97,22 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Independent Test**: With a fresh install, sign in and see a groups screen rendering correctly for “no groups” and “some groups”.
 
-- [ ] T026 [P] [US1] Create auth domain entities (session/user) in lib/src/features/auth/domain/auth_models.dart
-- [ ] T027 [US1] Implement auth use-cases (sign-in/out, watch auth state) in lib/src/features/auth/domain/auth_use_cases.dart
-- [ ] T028 [P] [US1] Create FirebaseAuth API adapter (SDK boundary) in lib/src/features/auth/data/firebase_auth_api.dart
-- [ ] T029 [US1] Implement AuthRepository (data layer) using FirebaseAuth API in lib/src/features/auth/data/firebase_auth_repository.dart
-- [ ] T098 [US1] Implement phone verification sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
-- [ ] T099 [US1] Implement Google sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
-- [ ] T030 [P] [US1] Create authentication screens (sign-in + sign-up entry) in lib/src/features/auth/presentation/auth_screen.dart
-- [ ] T031 [US1] Add auth state controller (presentation layer) in lib/src/features/auth/presentation/auth_controller.dart
-- [ ] T100 [US1] Add auth UI actions for email/password, phone, and Google methods in lib/src/features/auth/presentation/auth_screen.dart
-- [ ] T032 [US1] Wire auth routes to router in lib/src/app/routing/app_router.dart
-- [ ] T033 [P] [US1] Create groups list screen UI with empty/loading/error states in lib/src/features/groups/presentation/groups_list_screen.dart
-- [ ] T034 [US1] Create GroupsRepository stub (domain-safe fake impl until US2 data exists) in lib/src/features/groups/data/groups_repository_stub.dart
-- [ ] T035 [US1] Implement “watch my groups” state controller in lib/src/features/groups/presentation/groups_list_controller.dart
-- [ ] T036 [US1] Enforce session-driven navigation (auth → groups; sign-out → auth) in lib/src/app/fair_share_app.dart
-- [ ] T037 [US1] Add accessible UI states (buttons, labels, focus order) for auth + group list in lib/src/features/auth/presentation/auth_screen.dart
-- [ ] T038 [US1] Add “Create group” CTA (route placeholder) in lib/src/features/groups/presentation/groups_list_screen.dart
+- [X] T026 [P] [US1] Create auth domain entities (session/user) in lib/src/features/auth/domain/auth_models.dart
+- [X] T027 [US1] Implement auth use-cases (sign-in/out, watch auth state) in lib/src/features/auth/domain/auth_use_cases.dart
+- [X] T028 [P] [US1] Create FirebaseAuth API adapter (SDK boundary) in lib/src/features/auth/data/firebase_auth_api.dart
+- [X] T029 [US1] Implement AuthRepository (data layer) using FirebaseAuth API in lib/src/features/auth/data/firebase_auth_repository.dart
+- [X] T098 [US1] Implement phone verification sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
+- [X] T099 [US1] Implement Google sign-in flow in lib/src/features/auth/data/firebase_auth_repository.dart
+- [X] T030 [P] [US1] Create authentication screens (sign-in + sign-up entry) in lib/src/features/auth/presentation/auth_screen.dart
+- [X] T031 [US1] Add auth state controller (presentation layer) in lib/src/features/auth/presentation/auth_controller.dart
+- [X] T100 [US1] Add auth UI actions for email/password, phone, and Google methods in lib/src/features/auth/presentation/auth_screen.dart
+- [X] T032 [US1] Wire auth routes to router in lib/src/app/routing/app_router.dart
+- [X] T033 [P] [US1] Create groups list screen UI with empty/loading/error states in lib/src/features/groups/presentation/groups_list_screen.dart
+- [X] T034 [US1] Create GroupsRepository stub (domain-safe fake impl until US2 data exists) in lib/src/features/groups/data/groups_repository_stub.dart
+- [X] T035 [US1] Implement “watch my groups” state controller in lib/src/features/groups/presentation/groups_list_controller.dart
+- [X] T036 [US1] Enforce session-driven navigation (auth → groups; sign-out → auth) in lib/src/app/fair_share_app.dart
+- [X] T037 [US1] Add accessible UI states (buttons, labels, focus order) for auth + group list in lib/src/features/auth/presentation/auth_screen.dart
+- [X] T038 [US1] Add “Create group” CTA (route placeholder) in lib/src/features/groups/presentation/groups_list_screen.dart
 
 **Checkpoint**: US1 delivers a working app shell with authentication and groups list UI.
 

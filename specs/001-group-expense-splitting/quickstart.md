@@ -28,3 +28,8 @@ This MVP assumes a Firebase project for authentication and storage.
 
 - Use emulator/sandbox environments for auth and payments when available.
 - Verify role-based visibility with separate test users (admin vs member).
+
+## Phase 1 notes
+
+- After pulling Phase 1 changes, run `flutter pub get` to install Firebase/Stripe/state packages.
+- The app shell now uses `FairShareApp` with shared themes and routing scaffolding.

@@ -28,7 +28,7 @@ Represents a participant in a group.
 - **Fields**: `id`, `groupId`, `role`, `weight`, `displayName`, `linkedUserId?`, `createdAtUtc`
 - **Role**: `superAdmin` | `admin` | `member`
 - **Invariants**:
-  - `weight` is a non-negative integer
+  - `weight` is a positive integer
   - `linkedUserId` is optional (anonymous members have no linked user)
 
 ### ExpenseItem

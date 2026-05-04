@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function memberDoc(groupId) {
+      return get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+    }
+
+    function isMember(groupId) {
+      return isSignedIn() && memberDoc(groupId).exists();
+    }
+
+    function isAdmin(groupId) {
+      return isMember(groupId) &&
+        (memberDoc(groupId).data.role == 'admin' || memberDoc(groupId).data.role == 'superAdmin');
+    }
+
+    match /groups/{groupId} {
+      allow read: if isMember(groupId);
+      allow write: if isAdmin(groupId);
+
+      match /members/{memberId} {
+        allow read: if isMember(groupId);
+        allow write: if isAdmin(groupId);
+      }
+
+      match /items/{itemId} {
+        allow read: if isMember(groupId);
+        allow write: if isAdmin(groupId);
+      }
+
+      match /derived/{docId} {
+        allow read: if isMember(groupId);
+        allow write: if isAdmin(groupId);
+      }
+
+      match /members/{memberId}/shares/{shareId} {
+        allow read: if request.auth.uid == memberId;
+        allow write: if isAdmin(groupId);
+      }
+
+      match /members/{memberId}/totals/{totalId} {
+        allow read: if request.auth.uid == memberId;
+        allow write: if isAdmin(groupId);
+      }
+
+      match /payRequests/{requestId} {
+        allow read: if isMember(groupId);
+        allow write: if isMember(groupId);
+      }
+    }
+  }
+}
