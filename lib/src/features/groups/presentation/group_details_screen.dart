@@ -4,6 +4,8 @@ import 'package:fair_share/src/app/routing/app_router.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/expenses/presentation/admin_breakdown_section.dart';
 import 'package:fair_share/src/features/expenses/presentation/expenses_section.dart';
+import 'package:fair_share/src/features/expenses/presentation/member_shares_section.dart';
+import 'package:fair_share/src/features/expenses/presentation/member_totals_section.dart';
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/group_members_section.dart';
@@ -91,9 +93,18 @@ class _GroupDetailsBody extends ConsumerWidget {
         // Members section (US2)
         GroupMembersSection(group: group, groupId: groupId),
         const Divider(),
-        // Expenses section (US3)
+        // Expenses section — admins see all items; members see read-only (US3)
         ExpensesSection(groupId: groupId, viewerRole: viewerRole),
-        if (isAdmin) ...[const Divider(), AdminBreakdownSection(groupId: groupId)],
+        const Divider(),
+        if (isAdmin) ...[  // US3: admin breakdown
+          AdminBreakdownSection(groupId: groupId),
+          const Divider(),
+        ] else ...[ // US4: member-scoped views (T072)
+          MemberTotalsSection(groupId: groupId),
+          const Divider(),
+          MemberSharesSection(groupId: groupId),
+          const Divider(),
+        ],
       ],
     );
   }

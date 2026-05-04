@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fair_share/src/app/di/app_providers.dart';
+import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/expenses/domain/share_models.dart';
+import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
+import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 
 /// Admin-only section showing per-member owed / paid / left totals for a group.
 class AdminBreakdownSection extends ConsumerWidget {
@@ -59,7 +62,19 @@ class AdminBreakdownSection extends ConsumerWidget {
 
 final _adminBreakdownProvider =
     StreamProvider.family<AdminBreakdown, String>((ref, groupId) {
-  return ref.watch(sharesRepositoryProvider).watchAdminBreakdown(groupId);
+  // Derive viewer role to satisfy the repository guardrail (T073).
+  final session = ref.watch(authSessionProvider).valueOrNull;
+  final group = ref.watch(groupDetailsProvider).valueOrNull;
+  GroupRole callerRole = GroupRole.member;
+  if (session != null && group != null) {
+    final match = group.members
+        .where((m) => m.linkedUserId == session.user.id)
+        .firstOrNull;
+    callerRole = match?.role ?? GroupRole.member;
+  }
+  return ref
+      .watch(sharesRepositoryProvider)
+      .watchAdminBreakdown(groupId, callerRole: callerRole);
 });
 
 class _TotalsRow extends StatelessWidget {

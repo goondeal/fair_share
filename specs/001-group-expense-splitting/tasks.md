@@ -175,13 +175,13 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Independent Test**: Sign in as a non-admin member and verify you can see your totals but cannot access admin breakdown.
 
-- [ ] T068 [US4] Add member-context model for authorization-aware views in lib/src/features/groups/domain/viewer_context.dart
-- [ ] T069 [US4] Implement member totals UI section in lib/src/features/expenses/presentation/member_totals_section.dart
-- [ ] T070 [US4] Implement member shares list UI (per-item view) in lib/src/features/expenses/presentation/member_shares_section.dart
-- [ ] T071 [US4] Implement member view controller (subscribe to member-scoped streams) in lib/src/features/expenses/presentation/member_shares_controller.dart
-- [ ] T072 [US4] Hide/disable admin-only sections for non-admin viewers in lib/src/features/groups/presentation/group_details_screen.dart
-- [ ] T073 [US4] Enforce admin-only data access by repository guardrails (fail fast) in lib/src/features/expenses/data/firestore_shares_repository.dart
-- [ ] T101 [US4] Validate Firestore rules against member/admin visibility scenarios in specs/001-group-expense-splitting/quickstart.md
+- [X] T068 [US4] Add member-context model for authorization-aware views in lib/src/features/groups/domain/viewer_context.dart
+- [X] T069 [US4] Implement member totals UI section in lib/src/features/expenses/presentation/member_totals_section.dart
+- [X] T070 [US4] Implement member shares list UI (per-item view) in lib/src/features/expenses/presentation/member_shares_section.dart
+- [X] T071 [US4] Implement member view controller (subscribe to member-scoped streams) in lib/src/features/expenses/presentation/member_shares_controller.dart
+- [X] T072 [US4] Hide/disable admin-only sections for non-admin viewers in lib/src/features/groups/presentation/group_details_screen.dart
+- [X] T073 [US4] Enforce admin-only data access by repository guardrails (fail fast) in lib/src/features/expenses/data/firestore_shares_repository.dart
+- [X] T101 [US4] Validate Firestore rules against member/admin visibility scenarios in specs/001-group-expense-splitting/quickstart.md
 
 **Checkpoint**: US4 ensures privacy and a clear member experience.
 
