@@ -1,0 +1,67 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:fair_share/src/core/config/app_config.dart';
+import 'package:fair_share/src/core/logging/logger.dart';
+import 'package:fair_share/src/features/auth/data/firebase_auth_api.dart';
+import 'package:fair_share/src/features/auth/data/firebase_auth_repository.dart';
+import 'package:fair_share/src/features/auth/domain/auth_repository.dart';
+import 'package:fair_share/src/features/auth/domain/auth_use_cases.dart';
+import 'package:fair_share/src/features/groups/data/groups_repository_stub.dart';
+import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
+import 'package:fair_share/src/features/expenses/domain/expenses_repository.dart';
+import 'package:fair_share/src/features/expenses/domain/shares_repository.dart';
+import 'package:fair_share/src/features/payments/domain/pay_requests_repository.dart';
+import 'package:fair_share/src/features/payments/domain/payments_repository.dart';
+
+final appConfigProvider = Provider<AppConfig>((ref) {
+  return AppConfig.dev();
+});
+
+final loggerProvider = Provider<AppLogger>((ref) {
+  final config = ref.watch(appConfigProvider);
+  return config.enableLogging ? AppLogger.debug() : AppLogger.noop();
+});
+
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
+  return FirebaseAuth.instance;
+});
+
+final googleSignInProvider = Provider<GoogleSignIn>((ref) {
+  return GoogleSignIn();
+});
+
+final firebaseAuthApiProvider = Provider<FirebaseAuthApi>((ref) {
+  return FirebaseAuthApi(
+    ref.watch(firebaseAuthProvider),
+    ref.watch(googleSignInProvider),
+  );
+});
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return FirebaseAuthRepository(ref.watch(firebaseAuthApiProvider));
+});
+
+final authUseCasesProvider = Provider<AuthUseCases>((ref) {
+  return AuthUseCases(ref.watch(authRepositoryProvider));
+});
+
+final groupsRepositoryProvider = Provider<GroupsRepository>((ref) {
+  return GroupsRepositoryStub();
+});
+
+final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {
+  throw UnimplementedError('ExpensesRepository not wired yet');
+});
+
+final sharesRepositoryProvider = Provider<SharesRepository>((ref) {
+  throw UnimplementedError('SharesRepository not wired yet');
+});
+
+final payRequestsRepositoryProvider = Provider<PayRequestsRepository>((ref) {
+  throw UnimplementedError('PayRequestsRepository not wired yet');
+});
+
+final paymentsRepositoryProvider = Provider<PaymentsRepository>((ref) {
+  throw UnimplementedError('PaymentsRepository not wired yet');
+});
