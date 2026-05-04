@@ -16,6 +16,11 @@ import 'package:fair_share/src/features/groups/data/groups_repository_stub.dart'
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/expenses/domain/expenses_repository.dart';
 import 'package:fair_share/src/features/expenses/domain/shares_repository.dart';
+import 'package:fair_share/src/features/expenses/data/firestore_expenses_api.dart';
+import 'package:fair_share/src/features/expenses/data/firestore_shares_api.dart';
+import 'package:fair_share/src/features/expenses/data/firestore_expenses_repository.dart';
+import 'package:fair_share/src/features/expenses/data/firestore_shares_repository.dart';
+import 'package:fair_share/src/features/expenses/domain/persist_derived_outputs_use_case.dart';
 import 'package:fair_share/src/features/payments/domain/pay_requests_repository.dart';
 import 'package:fair_share/src/features/payments/domain/payments_repository.dart';
 
@@ -74,13 +79,37 @@ final groupsRepositoryProvider = Provider<GroupsRepository>((ref) {
   );
 });
 
+final firestoreExpensesApiProvider = Provider<FirestoreExpensesApi>((ref) {
+  return FirestoreExpensesApi(ref.watch(firestoreProvider));
+});
+
+final firestoreSharesApiProvider = Provider<FirestoreSharesApi>((ref) {
+  return FirestoreSharesApi(ref.watch(firestoreProvider));
+});
+
 final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {
-  throw UnimplementedError('ExpensesRepository not wired yet');
+  final auth = ref.watch(authSessionProvider);
+  final memberId = auth.valueOrNull?.user.id ?? '';
+  return FirestoreExpensesRepository(
+    api: ref.watch(firestoreExpensesApiProvider),
+    currentMemberId: memberId,
+  );
 });
 
 final sharesRepositoryProvider = Provider<SharesRepository>((ref) {
-  throw UnimplementedError('SharesRepository not wired yet');
+  return FirestoreSharesRepository(
+    api: ref.watch(firestoreSharesApiProvider),
+  );
 });
+
+final persistDerivedOutputsUseCaseProvider =
+    Provider<PersistDerivedOutputsUseCase>((ref) {
+  return PersistDerivedOutputsUseCase(
+    expensesApi: ref.watch(firestoreExpensesApiProvider),
+    sharesApi: ref.watch(firestoreSharesApiProvider),
+  );
+});
+
 
 final payRequestsRepositoryProvider = Provider<PayRequestsRepository>((ref) {
   throw UnimplementedError('PayRequestsRepository not wired yet');

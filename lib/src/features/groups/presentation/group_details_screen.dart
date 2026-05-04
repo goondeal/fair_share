@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fair_share/src/app/routing/app_router.dart';
+import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
+import 'package:fair_share/src/features/expenses/presentation/admin_breakdown_section.dart';
+import 'package:fair_share/src/features/expenses/presentation/expenses_section.dart';
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/group_members_section.dart';
@@ -65,48 +68,33 @@ class GroupDetailsScreen extends ConsumerWidget {
   }
 }
 
-class _GroupDetailsBody extends StatelessWidget {
+class _GroupDetailsBody extends ConsumerWidget {
   final GroupDetails group;
   final String groupId;
 
   const _GroupDetailsBody({required this.group, required this.groupId});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(authSessionProvider).valueOrNull;
+    final currentUserId = session?.user.id;
+    final viewerMember = group.members
+        .where((m) => m.linkedUserId == currentUserId)
+        .firstOrNull;
+    final viewerRole = viewerMember?.role ?? GroupRole.member;
+    final isAdmin =
+        viewerRole == GroupRole.superAdmin || viewerRole == GroupRole.admin;
+
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 8),
       children: [
         // Members section (US2)
         GroupMembersSection(group: group, groupId: groupId),
-        // Expenses section placeholder (US3)
-        const _SectionPlaceholder(
-          icon: Icons.receipt_long,
-          label: 'Expenses (coming in next phase)',
-        ),
+        const Divider(),
+        // Expenses section (US3)
+        ExpensesSection(groupId: groupId, viewerRole: viewerRole),
+        if (isAdmin) ...[const Divider(), AdminBreakdownSection(groupId: groupId)],
       ],
-    );
-  }
-}
-
-class _SectionPlaceholder extends StatelessWidget {
-  final IconData icon;
-  final String label;
-
-  const _SectionPlaceholder({required this.icon, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: Theme.of(context).colorScheme.outline),
-          const SizedBox(width: 8),
-          Text(label,
-              style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-        ],
-      ),
     );
   }
 }

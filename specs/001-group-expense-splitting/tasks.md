@@ -150,20 +150,20 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Independent Test**: In a group with 3 members, add items and change weights; verify totals reconcile and update promptly.
 
-- [ ] T054 [P] [US3] Add expense domain entities (ExpenseItem) in lib/src/features/expenses/domain/expense_models.dart
-- [ ] T055 [P] [US3] Add derived models (MemberShare, MemberTotals) in lib/src/features/expenses/domain/share_models.dart
-- [ ] T056 [US3] Implement calculation use-case (weights + rounding + reconciliation) in lib/src/features/expenses/domain/calculate_shares_use_case.dart
-- [ ] T057 [P] [US3] Create Firestore Expenses API adapter (SDK boundary) in lib/src/features/expenses/data/firestore_expenses_api.dart
-- [ ] T058 [P] [US3] Create Firestore Derived Shares API adapter (SDK boundary) in lib/src/features/expenses/data/firestore_shares_api.dart
-- [ ] T059 [US3] Implement ExpensesRepository using Firestore APIs in lib/src/features/expenses/data/firestore_expenses_repository.dart
-- [ ] T060 [US3] Implement SharesRepository using Firestore APIs (member-scoped reads) in lib/src/features/expenses/data/firestore_shares_repository.dart
-- [ ] T061 [US3] Implement “write derived outputs” workflow for admins (persist per-member shares/totals) in lib/src/features/expenses/domain/persist_derived_outputs_use_case.dart
-- [ ] T062 [US3] Update Groups DI wiring to use real Expenses/Shares repos in lib/src/app/di/app_providers.dart
-- [ ] T063 [US3] Build expenses section UI shell in lib/src/features/expenses/presentation/expenses_section.dart
-- [ ] T064 [US3] Implement add/edit/delete item UI in lib/src/features/expenses/presentation/edit_expense_item_sheet.dart
-- [ ] T065 [US3] Implement expenses controller (admin actions + stream subscriptions) in lib/src/features/expenses/presentation/expenses_controller.dart
-- [ ] T066 [US3] Show admin breakdown view (group-wide totals) in lib/src/features/expenses/presentation/admin_breakdown_section.dart
-- [ ] T067 [US3] Ensure expense mutations trigger recomputation + persistence of derived outputs in lib/src/features/expenses/presentation/expenses_controller.dart
+- [X] T054 [P] [US3] Add expense domain entities (ExpenseItem) in lib/src/features/expenses/domain/expense_models.dart
+- [X] T055 [P] [US3] Add derived models (MemberShare, MemberTotals) in lib/src/features/expenses/domain/share_models.dart
+- [X] T056 [US3] Implement calculation use-case (weights + rounding + reconciliation) in lib/src/features/expenses/domain/calculate_shares_use_case.dart
+- [X] T057 [P] [US3] Create Firestore Expenses API adapter (SDK boundary) in lib/src/features/expenses/data/firestore_expenses_api.dart
+- [X] T058 [P] [US3] Create Firestore Derived Shares API adapter (SDK boundary) in lib/src/features/expenses/data/firestore_shares_api.dart
+- [X] T059 [US3] Implement ExpensesRepository using Firestore APIs in lib/src/features/expenses/data/firestore_expenses_repository.dart
+- [X] T060 [US3] Implement SharesRepository using Firestore APIs (member-scoped reads) in lib/src/features/expenses/data/firestore_shares_repository.dart
+- [X] T061 [US3] Implement “write derived outputs” workflow for admins (persist per-member shares/totals) in lib/src/features/expenses/domain/persist_derived_outputs_use_case.dart
+- [X] T062 [US3] Update Groups DI wiring to use real Expenses/Shares repos in lib/src/app/di/app_providers.dart
+- [X] T063 [US3] Build expenses section UI shell in lib/src/features/expenses/presentation/expenses_section.dart
+- [X] T064 [US3] Implement add/edit/delete item UI in lib/src/features/expenses/presentation/edit_expense_item_sheet.dart
+- [X] T065 [US3] Implement expenses controller (admin actions + stream subscriptions) in lib/src/features/expenses/presentation/expenses_controller.dart
+- [X] T066 [US3] Show admin breakdown view (group-wide totals) in lib/src/features/expenses/presentation/admin_breakdown_section.dart
+- [X] T067 [US3] Ensure expense mutations trigger recomputation + persistence of derived outputs in lib/src/features/expenses/presentation/expenses_controller.dart
 
 **Checkpoint**: US3 delivers the core value: accurate weighted splitting with fast updates.
 
