@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fair_share/src/app/routing/app_router.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
 import 'package:fair_share/src/features/groups/presentation/groups_list_controller.dart';
+import 'package:fair_share/src/features/groups/presentation/group_details_controller.dart';
 
 class GroupsListScreen extends ConsumerWidget {
   const GroupsListScreen({super.key});
@@ -42,6 +43,14 @@ class GroupsListScreen extends ConsumerWidget {
               return ListTile(
                 title: Text(group.name),
                 subtitle: Text(group.currencyCode),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  ref.read(selectedGroupIdProvider.notifier).state = group.id;
+                  Navigator.of(context).pushNamed(
+                    AppRouter.groupDetails,
+                    arguments: group.id,
+                  );
+                },
               );
             },
           );
@@ -49,7 +58,7 @@ class GroupsListScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.of(context).pushNamed(AppRouter.createGroupPlaceholder);
+          Navigator.of(context).pushNamed(AppRouter.createGroup);
         },
         icon: const Icon(Icons.group_add),
         label: const Text('Create group'),

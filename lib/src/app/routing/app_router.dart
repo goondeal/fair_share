@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:fair_share/src/features/auth/presentation/auth_screen.dart';
 import 'package:fair_share/src/features/groups/presentation/groups_list_screen.dart';
+import 'package:fair_share/src/features/groups/presentation/create_group_screen.dart';
+import 'package:fair_share/src/features/groups/presentation/group_details_screen.dart';
+import 'package:fair_share/src/features/groups/presentation/add_member_sheet.dart';
 
 class AppRouter {
   static const String auth = '/auth';
   static const String groups = '/groups';
-  static const String createGroupPlaceholder = '/groups/create';
+  static const String createGroup = '/groups/create';
+  static const String groupDetails = '/groups/details';
+  static const String addMember = '/groups/add-member';
+
+  // Keep old placeholder name so existing references still compile.
+  static const String createGroupPlaceholder = createGroup;
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -19,9 +27,24 @@ class AppRouter {
           builder: (_) => const GroupsListScreen(),
           settings: settings,
         );
-      case createGroupPlaceholder:
+      case createGroup:
         return MaterialPageRoute<void>(
-          builder: (_) => const CreateGroupPlaceholderScreen(),
+          builder: (_) => const CreateGroupScreen(),
+          settings: settings,
+        );
+      case groupDetails:
+        final groupId = settings.arguments as String;
+        return MaterialPageRoute<void>(
+          builder: (_) => GroupDetailsScreen(groupId: groupId),
+          settings: settings,
+        );
+      case addMember:
+        final groupId = settings.arguments as String;
+        return MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            appBar: AppBar(title: const Text('Add member')),
+            body: AddMemberSheet(groupId: groupId),
+          ),
           settings: settings,
         );
       default:
@@ -30,20 +53,6 @@ class AppRouter {
           settings: settings,
         );
     }
-  }
-}
-
-class CreateGroupPlaceholderScreen extends StatelessWidget {
-  const CreateGroupPlaceholderScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Create group')),
-      body: const Center(
-        child: Text('Create group screen comes in US2'),
-      ),
-    );
   }
 }
 

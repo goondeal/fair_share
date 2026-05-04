@@ -1,3 +1,5 @@
+import 'package:fair_share/src/features/groups/domain/group_models.dart';
+
 abstract class GroupsRepository {
   Stream<List<GroupSummary>> watchMyGroups(String userId);
   Future<GroupSummary> createGroup(String name, String currencyCode);
@@ -28,11 +30,13 @@ class GroupDetails {
   final String id;
   final String name;
   final String currencyCode;
+  final List<GroupMemberModel> members;
 
   const GroupDetails({
     required this.id,
     required this.name,
     required this.currencyCode,
+    this.members = const [],
   });
 }
 

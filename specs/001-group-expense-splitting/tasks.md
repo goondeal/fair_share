@@ -124,21 +124,21 @@ description: "Task list for Group Expense Splitting MVP"
 
 **Independent Test**: As a signed-in user, create a group, add a named member, add a member by contact, and promote a member to admin.
 
-- [ ] T039 [P] [US2] Add group domain entities (Group, GroupMember, roles) in lib/src/features/groups/domain/group_models.dart
-- [ ] T040 [US2] Add groups use-cases (create group, add member, set role/weight) in lib/src/features/groups/domain/groups_use_cases.dart
-- [ ] T041 [P] [US2] Define invitation domain models (Invitation, add-mode) in lib/src/features/groups/domain/invitation_models.dart
-- [ ] T042 [US2] Add user settings domain model for member add mode in lib/src/features/auth/domain/user_settings.dart
-- [ ] T043 [P] [US2] Create Firestore Groups API adapter (SDK boundary) in lib/src/features/groups/data/firestore_groups_api.dart
-- [ ] T044 [P] [US2] Create Firestore Invitations API adapter (SDK boundary) in lib/src/features/groups/data/firestore_invitations_api.dart
-- [ ] T045 [US2] Implement GroupsRepository using Firestore APIs in lib/src/features/groups/data/firestore_groups_repository.dart
-- [ ] T046 [US2] Add group details screen shell (tabs/sections for members + expenses later) in lib/src/features/groups/presentation/group_details_screen.dart
-- [ ] T047 [US2] Implement create-group UI (dialog/screen) in lib/src/features/groups/presentation/create_group_screen.dart
-- [ ] T048 [US2] Implement group members list UI (role badges, weights) in lib/src/features/groups/presentation/group_members_section.dart
-- [ ] T049 [US2] Implement add-member UI (contact vs anonymous) in lib/src/features/groups/presentation/add_member_sheet.dart
-- [ ] T050 [US2] Implement promote-to-admin UI action (super admin only) in lib/src/features/groups/presentation/member_actions.dart
-- [ ] T051 [US2] Implement member weight editor (default 1) in lib/src/features/groups/presentation/member_weight_editor.dart
-- [ ] T052 [US2] Add controller/state for group details and membership actions in lib/src/features/groups/presentation/group_details_controller.dart
-- [ ] T053 [US2] Wire create-group and group-details routes in lib/src/app/routing/app_router.dart
+- [X] T039 [P] [US2] Add group domain entities (Group, GroupMember, roles) in lib/src/features/groups/domain/group_models.dart
+- [X] T040 [US2] Add groups use-cases (create group, add member, set role/weight) in lib/src/features/groups/domain/groups_use_cases.dart
+- [X] T041 [P] [US2] Define invitation domain models (Invitation, add-mode) in lib/src/features/groups/domain/invitation_models.dart
+- [X] T042 [US2] Add user settings domain model for member add mode in lib/src/features/auth/domain/user_settings.dart
+- [X] T043 [P] [US2] Create Firestore Groups API adapter (SDK boundary) in lib/src/features/groups/data/firestore_groups_api.dart
+- [X] T044 [P] [US2] Create Firestore Invitations API adapter (SDK boundary) in lib/src/features/groups/data/firestore_invitations_api.dart
+- [X] T045 [US2] Implement GroupsRepository using Firestore APIs in lib/src/features/groups/data/firestore_groups_repository.dart
+- [X] T046 [US2] Add group details screen shell (tabs/sections for members + expenses later) in lib/src/features/groups/presentation/group_details_screen.dart
+- [X] T047 [US2] Implement create-group UI (dialog/screen) in lib/src/features/groups/presentation/create_group_screen.dart
+- [X] T048 [US2] Implement group members list UI (role badges, weights) in lib/src/features/groups/presentation/group_members_section.dart
+- [X] T049 [US2] Implement add-member UI (contact vs anonymous) in lib/src/features/groups/presentation/add_member_sheet.dart
+- [X] T050 [US2] Implement promote-to-admin UI action (super admin only) in lib/src/features/groups/presentation/member_actions.dart
+- [X] T051 [US2] Implement member weight editor (default 1) in lib/src/features/groups/presentation/member_weight_editor.dart
+- [X] T052 [US2] Add controller/state for group details and membership actions in lib/src/features/groups/presentation/group_details_controller.dart
+- [X] T053 [US2] Wire create-group and group-details routes in lib/src/app/routing/app_router.dart
 
 **Checkpoint**: US2 enables real groups with membership and role management.
 

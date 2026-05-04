@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:fair_share/src/core/config/app_config.dart';
 import 'package:fair_share/src/core/logging/logger.dart';
@@ -7,6 +8,10 @@ import 'package:fair_share/src/features/auth/data/firebase_auth_api.dart';
 import 'package:fair_share/src/features/auth/data/firebase_auth_repository.dart';
 import 'package:fair_share/src/features/auth/domain/auth_repository.dart';
 import 'package:fair_share/src/features/auth/domain/auth_use_cases.dart';
+import 'package:fair_share/src/features/auth/presentation/auth_controller.dart';
+import 'package:fair_share/src/features/groups/data/firestore_groups_api.dart';
+import 'package:fair_share/src/features/groups/data/firestore_invitations_api.dart';
+import 'package:fair_share/src/features/groups/data/firestore_groups_repository.dart';
 import 'package:fair_share/src/features/groups/data/groups_repository_stub.dart';
 import 'package:fair_share/src/features/groups/domain/groups_repository.dart';
 import 'package:fair_share/src/features/expenses/domain/expenses_repository.dart';
@@ -46,8 +51,27 @@ final authUseCasesProvider = Provider<AuthUseCases>((ref) {
   return AuthUseCases(ref.watch(authRepositoryProvider));
 });
 
+final firestoreProvider = Provider<FirebaseFirestore>((ref) {
+  return FirebaseFirestore.instance;
+});
+
+final firestoreGroupsApiProvider = Provider<FirestoreGroupsApi>((ref) {
+  return FirestoreGroupsApi(ref.watch(firestoreProvider));
+});
+
+final firestoreInvitationsApiProvider = Provider<FirestoreInvitationsApi>((ref) {
+  return FirestoreInvitationsApi(ref.watch(firestoreProvider));
+});
+
 final groupsRepositoryProvider = Provider<GroupsRepository>((ref) {
-  return GroupsRepositoryStub();
+  final auth = ref.watch(authSessionProvider);
+  final userId = auth.valueOrNull?.user.id;
+  if (userId == null) return GroupsRepositoryStub();
+  return FirestoreGroupsRepository(
+    groupsApi: ref.watch(firestoreGroupsApiProvider),
+    invitationsApi: ref.watch(firestoreInvitationsApiProvider),
+    currentUserId: userId,
+  );
 });
 
 final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {

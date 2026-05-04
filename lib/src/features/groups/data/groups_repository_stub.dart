@@ -41,7 +41,7 @@ class GroupsRepositoryStub implements GroupsRepository {
   @override
   Stream<GroupDetails> watchGroup(String groupId, ViewerContext viewer) {
     return Stream.value(
-      GroupDetails(id: groupId, name: 'Group', currencyCode: 'USD'),
+      const GroupDetails(id: 'stub', name: 'Group', currencyCode: 'USD'),
     );
   }
 
