@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "516326297338",
+    "project_id": "fair-share-1b07f",
+    "storage_bucket": "fair-share-1b07f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516326297338:android:02adc3da1d76ac3c480343",
+        "android_client_info": {
+          "package_name": "com.salamouny.fair_share"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "516326297338-vgh0v0an4rvkfagha7hu3huphsl3ffkn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.salamouny.fair_share",
+            "certificate_hash": "c13579d36f26d95bd0f9604dd634ca9b3289e47f"
+          }
+        },
+        {
+          "client_id": "516326297338-ul87bjet4al85v9ra9m15hvdbleqd32a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNLVPJtiDTQzROMkueF4IJXSYsQWxoshM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "516326297338-ul87bjet4al85v9ra9m15hvdbleqd32a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

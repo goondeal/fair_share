@@ -1,4 +1,4 @@
-package com.example.fair_share
+package com.salamouny.fair_share
 
 import io.flutter.embedding.android.FlutterActivity
 
